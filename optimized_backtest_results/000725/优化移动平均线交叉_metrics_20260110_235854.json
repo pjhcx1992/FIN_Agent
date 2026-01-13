@@ -1,0 +1,30 @@
+{
+  "total_trades": 9,
+  "winning_trades": 1,
+  "losing_trades": 8,
+  "win_rate": "11.11%",
+  "total_return": "-26.57%",
+  "annual_return": "-10.12%",
+  "total_pnl": -26565.85,
+  "avg_return_per_trade": "-295176.11%",
+  "avg_winning_return": "3.64%",
+  "avg_losing_return": "-4.39%",
+  "max_drawdown": "21.30%",
+  "sharpe_ratio": "-30.65%",
+  "sortino_ratio": "0.00%",
+  "volatility": 0.4282,
+  "profit_factor": "0.09",
+  "recovery_factor": "-1.25",
+  "avg_holding_days": 31.4444,
+  "max_consecutive_wins": 1,
+  "max_consecutive_losses": 7,
+  "parameters": {
+    "fast_period": 10,
+    "slow_period": 30,
+    "volume_threshold": 0.8,
+    "rsi_buy_threshold": 40,
+    "rsi_sell_threshold": 60,
+    "atr_multiplier": 2.0,
+    "trend_filter": false
+  }
+}
