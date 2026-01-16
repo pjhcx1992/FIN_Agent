@@ -764,7 +764,7 @@ def initialize(context):
 
 def handle_data(context, data):
     """
-    每日处理函数（增加止损逻辑）
+    每日处理函数（增强止损逻辑）
     """
     # 每天只在开盘后执行一次调仓（避免重复交易）
     if context.current_dt.hour != 9 or context.current_dt.minute < 30:
@@ -774,7 +774,14 @@ def handle_data(context, data):
     for stock in list(context.portfolio.positions.keys()):
         position = context.portfolio.positions[stock]
         cost = position.avg_cost
-        current_price = data[stock].close
+        
+        # 安全获取当前价格
+        try:
+            current_price = data[stock].close
+            if current_price is None or pd.isna(current_price) or current_price <= 0:
+                continue  # 跳过无效数据
+        except:
+            continue
         
         # 计算收益率
         pnl_ratio = (current_price - cost) / cost
@@ -804,8 +811,11 @@ def handle_data(context, data):
     
     for stock in target_stocks:
         if stock not in context.portfolio.positions:
-            order_target_value(stock, context.portfolio.total_value * weight_per_stock)
-            log.info(f"💰 买入 {stock}, 目标仓位 {weight_per_stock:.2%}")
+            try:
+                order_target_value(stock, context.portfolio.total_value * weight_per_stock)
+                log.info(f"💰 买入 {stock}, 目标仓位 {weight_per_stock:.2%}")
+            except Exception as e:
+                log.error(f"⚠️ 买入 {stock} 失败: {str(e)}")
 
 
 def before_trading_start(context):
